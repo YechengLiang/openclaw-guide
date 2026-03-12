@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill 开发教程 - OpenClaw完全入门指南</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 0;
+        }
+        
+        header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .back-link {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+        }
+        
+        .back-link:hover {
+            opacity: 1;
+        }
+        
+        /* Main Content */
+        main {
+            background: white;
+            padding: 40px 0;
+        }
+        
+        .section {
+            margin-bottom: 50px;
+        }
+        
+        h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+        
+        h3 {
+            color: #764ba2;
+            font-size: 1.3em;
+            margin: 30px 0 15px 0;
+        }
+        
+        h4 {
+            color: #333;
+            font-size: 1.1em;
+            margin: 20px 0 10px 0;
+        }
+        
+        p {
+            margin-bottom: 15px;
+        }
+        
+        /* Info Box */
+        .info {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .info strong {
+            color: #0c5460;
+        }
+        
+        /* Warning Box */
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .warning strong {
+            color: #856404;
+        }
+        
+        /* Code Block */
+        .code-block {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 5px;
+            padding: 15px 20px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+        
+        .code-block code {
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 0.9em;
+            color: #333;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        
+        /* File Tree */
+        .file-tree {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 5px;
+            padding: 15px 20px;
+            margin: 15px 0;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        
+        .file-tree .folder {
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .file-tree .file {
+            color: #333;
+        }
+        
+        .file-tree .indent {
+            margin-left: 20px;
+        }
+        
+        /* Step Box */
+        .step {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 4px solid #667eea;
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 35px;
+            height: 35px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .step h4 {
+            display: inline;
+            color: #667eea;
+            font-size: 1.2em;
+        }
+        
+        /* Concept Box */
+        .concept-box {
+            background: #e7f3ff;
+            border: 1px solid #b3d9ff;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .concept-box h4 {
+            color: #0066cc;
+            margin-top: 0;
+        }
+        
+        /* Tags */
+        .tags {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+        
+        .tag {
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+        }
+        
+        /* Button */
+        .btn {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 10px 0;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #764ba2;
+        }
+        
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+        }
+        
+        tr:hover {
+            background: #f5f5f5;
+        }
+        
+        /* Check List */
+        .check-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .check-list li {
+            padding: 10px 0 10px 30px;
+            position: relative;
+        }
+        
+        .check-list li:before {
+            content: "☐";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.5em;
+            }
+            
+            .step {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="../index.html" class="back-link">← 返回首页</a>
+            <h1>Skill 开发教程</h1>
+            <p>从零开始开发自己的 OpenClaw Skill，扩展 AI 的无限可能</p>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- 介绍 -->
+            <div class="section">
+                <h2>🎯 什么是 Skill？</h2>
+                <p>Skill（技能）是 OpenClaw 的扩展机制，它让 AI 助手能够：</p>
+                <ul>
+                    <li>调用外部 API 获取数据</li>
+                    <li>操作本地文件和程序</li>
+                    <li>控制浏览器自动化操作</li>
+                    <li>连接各种第三方服务</li>
+                </ul>
+                
+                <div class="concept-box">
+                    <h4>💡 核心概念</h4>
+                    <p>Skill 本质上是一组<strong>工具定义</strong>和<strong>使用说明</strong>。它告诉 AI：</p>
+                    <ul>
+                        <li><strong>有什么工具可用</strong> - 通过 TOOLS.md 定义</li>
+                        <li><strong>工具怎么用</strong> - 通过 SKILL.md 说明</li>
+                        <li><strong>什么时候用</strong> - 通过触发条件配置</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 前置要求 -->
+            <div class="section">
+                <h2>📋 前置要求</h2>
+                <p>开发 Skill 之前，请确保：</p>
+                
+                <ul class="check-list">
+                    <li>已安装 OpenClaw 并能正常运行</li>
+                    <li>了解基本的命令行操作</li>
+                    <li>具备基础的编程知识（任何语言）</li>
+                    <li>了解 JSON 格式</li>
+                </ul>
+
+                <div class="info">
+                    <strong>💡 提示：</strong>即使你不是专业程序员，只要理解基本概念，也能开发出实用的 Skill。本教程会尽量用简单易懂的方式讲解。
+                </div>
+            </div>
+
+            <!-- Skill 结构 -->
+            <div class="section">
+                <h2>🏗️ Skill 的基本结构</h2>
+                <p>一个完整的 Skill 包含以下文件：</p>
+                
+                <div class="file-tree">
+                    <div class="folder">my-skill/</div>
+                    <div class="indent">
+                        <div class="file">SKILL.md - 技能说明文档（必需）</div>
+                        <div class="file">TOOLS.md - 工具定义（可选）</div>
+                        <div class="folder">scripts/ - 脚本目录（可选）</div>
+                        <div class="indent">
+                            <div class="file">my_script.py - 辅助脚本</div>
+                        </div>
+                        <div class="folder">references/ - 参考资料（可选）</div>
+                        <div class="indent">
+                            <div class="file">api_reference.md</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>各文件作用</h3>
+                <table>
+                    <tr>
+                        <th>文件</th>
+                        <th>作用</th>
+                        <th>必需</th>
+                    </tr>
+                    <tr>
+                        <td>SKILL.md</td>
+                        <td>描述 Skill 的功能、使用场景、示例</td>
+                        <td>✅</td>
+                    </tr>
+                    <tr>
+                        <td>TOOLS.md</td>
+                        <td>定义 Skill 提供的工具（命令、API 等）</td>
+                        <td>可选</td>
+                    </tr>
+                    <tr>
+                        <td>scripts/</td>
+                        <td>存放辅助脚本文件</td>
+                        <td>可选</td>
+                    </tr>
+                    <tr>
+                        <td>references/</td>
+                        <td>存放参考资料、文档</td>
+                        <td>可选</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- 实战：开发第一个 Skill -->
+            <div class="section">
+                <h2>🚀 实战：开发一个天气查询 Skill</h2>
+                <p>让我们从零开始，开发一个能查询天气的 Skill。</p>
+
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <h4>创建 Skill 目录</h4>
+                    <p>在工作区的 skills 目录下创建新文件夹：</p>
+                    <div class="code-block">
+                        <code>mkdir -p ~/.openclaw/workspace/skills/weather-query</code>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <h4>编写 SKILL.md</h4>
+                    <p>创建 <code>SKILL.md</code> 文件：</p>
+                    <div class="code-block">
+                        <code>---
+name: weather-query
+description: "查询指定城市的天气信息，支持国内外主要城市"
+---
+
+# 天气查询 Skill
+
+使用 wttr.in 服务查询天气信息，无需 API Key。
+
+## 功能
+
+- 查询当前天气
+- 查询未来 3 天预报
+- 支持中文城市名
+
+## 使用示例
+
+用户："北京今天天气怎么样？"
+→ 使用 web_fetch 获取 https://wttr.in/北京?format=3
+
+用户："上海未来三天天气"
+→ 使用 web_fetch 获取 https://wttr.in/上海?format=v2
+
+## 输出格式说明
+
+wttr.in 返回纯文本格式：
+- ?format=3: 简洁格式（城市: 温度 天气图标）
+- ?format=v2: 详细格式（包含未来几天预报）
+- ?lang=zh: 中文输出
+
+## 注意事项
+
+- 城市名支持中文和英文
+- 如果查询失败，可能是网络问题或城市名拼写错误</code>
+                    </div>
+                    
+                    <div class="info">
+                        <strong>💡 关键要点：</strong>SKILL.md 是 AI 理解 Skill 的核心。要写清楚：
+                        <ul>
+                            <li>这个 Skill 能做什么</li>
+                            <li>具体的使用示例（用户说什么，AI 做什么）</li>
+                            <li>输出格式说明</li>
+                            <li>注意事项和限制</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <h4>测试 Skill</h4>
+                    <p>告诉 OpenClaw 加载这个 Skill：</p>
+                    <div class="code-block">
+                        <code>加载 weather-query skill，然后查询一下北京今天的天气</code>
+                    </div>
+                    <p>AI 会根据 SKILL.md 中的说明，使用 web_fetch 工具获取天气信息。</p>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <h4>（可选）添加 TOOLS.md</h4>
+                    <p>如果需要更复杂的操作，可以创建 TOOLS.md 定义专门的工具：</p>
+                    <div class="code-block">
+                        <code>## 天气查询工具
+
+### get_weather
+
+查询指定城市的天气信息。
+
+**参数：**
+- city (string, 必需): 城市名称，如 "北京"、"Shanghai"
+- format (string, 可选): 输出格式，可选值：
+  - "simple": 简洁格式（默认）
+  - "detailed": 详细格式（含预报）
+
+**示例：**
+```json
+{
+  "city": "北京",
+  "format": "detailed"
+}
+```
+
+**返回值：**
+天气信息的纯文本内容。</code>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 进阶：带脚本的 Skill -->
+            <div class="section">
+                <h2>🔧 进阶：带脚本的 Skill</h2>
+                <p>当需要复杂逻辑时，可以编写脚本辅助处理。</p>
+
+                <h3>示例：文件整理 Skill</h3>
+                
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <h4>创建 Skill 结构</h4>
+                    <div class="code-block">
+                        <code>mkdir -p ~/.openclaw/workspace/skills/file-organizer/scripts</code>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <h4>编写处理脚本</h4>
+                    <p>创建 <code>scripts/organize.py</code>：</p>
+                    <div class="code-block">
+                        <code>#!/usr/bin/env python3
+"""
+文件自动整理脚本
+用法: python organize.py &lt;源目录&gt; &lt;目标目录&gt;
+"""
+
+import os
+import sys
+import shutil
+from pathlib import Path
+
+# 文件类型映射
+FILE_TYPES = {
+    '图片': ['.jpg', '.jpeg', '.png', '.gif', '.webp', '.bmp'],
+    '文档': ['.pdf', '.doc', '.docx', '.xls', '.xlsx', '.ppt', '.pptx', '.txt', '.md'],
+    '视频': ['.mp4', '.avi', '.mkv', '.mov', '.wmv'],
+    '压缩包': ['.zip', '.rar', '.7z', '.tar', '.gz'],
+    '音频': ['.mp3', '.wav', '.flac', '.aac'],
+}
+
+def get_file_category(filename):
+    """根据扩展名判断文件类别"""
+    ext = Path(filename).suffix.lower()
+    for category, extensions in FILE_TYPES.items():
+        if ext in extensions:
+            return category
+    return '其他'
+
+def organize_files(source_dir, target_dir):
+    """整理文件到对应目录"""
+    source = Path(source_dir)
+    target = Path(target_dir)
+    
+    if not source.exists():
+        print(f"错误: 源目录不存在 {source_dir}")
+        return
+    
+    # 创建目标目录
+    target.mkdir(parents=True, exist_ok=True)
+    
+    # 统计
+    stats = {}
+    
+    # 遍历文件
+    for file_path in source.iterdir():
+        if file_path.is_file():
+            category = get_file_category(file_path.name)
+            category_dir = target / category
+            category_dir.mkdir(exist_ok=True)
+            
+            # 移动文件
+            dest = category_dir / file_path.name
+            shutil.move(str(file_path), str(dest))
+            
+            stats[category] = stats.get(category, 0) + 1
+    
+    # 输出结果
+    print("整理完成！")
+    for category, count in stats.items():
+        print(f"  {category}: {count} 个文件")
+
+if __name__ == "__main__":
+    if len(sys.argv) < 3:
+        print("用法: python organize.py &lt;源目录&gt; &lt;目标目录&gt;")
+        sys.exit(1)
+    
+    organize_files(sys.argv[1], sys.argv[2])</code>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <h4>编写 SKILL.md</h4>
+                    <div class="code-block">
+                        <code>---
+name: file-organizer
+description: "自动整理文件夹中的文件，按类型分类存放"
+---
+
+# 文件整理 Skill
+
+自动将文件夹中的文件按类型分类整理到不同子目录。
+
+## 功能
+
+- 自动识别文件类型（图片、文档、视频、压缩包等）
+- 按类型创建子目录并移动文件
+- 输出整理统计
+
+## 支持格式
+
+- 图片: jpg, jpeg, png, gif, webp, bmp
+- 文档: pdf, doc, docx, xls, xlsx, ppt, pptx, txt, md
+- 视频: mp4, avi, mkv, mov, wmv
+- 压缩包: zip, rar, 7z, tar, gz
+- 音频: mp3, wav, flac, aac
+- 其他: 无法识别的文件
+
+## 使用示例
+
+用户："帮我整理一下下载文件夹"
+→ 执行脚本: python scripts/organize.py ~/Downloads ~/Downloads
+
+用户："把桌面的文件整理到文档文件夹"
+→ 执行脚本: python scripts/organize.py ~/Desktop ~/Documents/整理
+
+## 注意事项
+
+- 脚本会移动文件，请确保目标目录正确
+- 同名文件会被覆盖，请提前备份重要文件
+- 建议先在小范围测试</code>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <h4>添加执行权限</h4>
+                    <div class="code-block">
+                        <code>chmod +x ~/.openclaw/workspace/skills/file-organizer/scripts/organize.py</code>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skill 发布 -->
+            <div class="section">
+                <h2>📦 发布 Skill 到 ClawHub</h2>
+                <p>开发完成后，你可以将 Skill 分享给其他人使用。</p>
+
+                <h3>发布步骤</h3>
+                
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <h4>准备发布</h4>
+                    <p>确保 Skill 包含完整文档：</p>
+                    <ul>
+                        <li>SKILL.md 描述清晰，示例完整</li>
+                        <li>所有依赖已说明</li>
+                        <li>测试通过，无明显 bug</li>
+                    </ul>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <h4>创建 GitHub 仓库</h4>
+                    <div class="code-block">
+                        <code># 在 Skill 目录初始化 git
+cd ~/.openclaw/workspace/skills/my-skill
+git init
+git add .
+git commit -m "Initial commit"
+
+# 推送到 GitHub（需先在 GitHub 创建仓库）
+git remote add origin https://github.com/yourname/my-skill.git
+git push -u origin main</code>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <h4>提交到 ClawHub</h4>
+                    <p>访问 <a href="https://clawhub.com" target="_blank">clawhub.com</a>，按照指引提交你的 Skill。</p>
+                    <p>需要提供：</p>
+                    <ul>
+                        <li>GitHub 仓库地址</li>
+                        <li>Skill 名称和描述</li>
+                        <li>分类标签</li>
+                        <li>截图或演示（可选）</li>
+                    </ul>
+                </div>
+
+                <div class="warning">
+                    <strong>⚠️ 注意事项：</strong>
+                    <ul>
+                        <li>不要包含敏感信息（API Key、密码等）</li>
+                        <li>确保有合适的开源许可证（推荐 MIT）</li>
+                        <li>定期更新维护你的 Skill</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 最佳实践 -->
+            <div class="section">
+                <h2>✨ Skill 开发最佳实践</h2>
+                
+                <h3>文档编写</h3>
+                <ul>
+                    <li><strong>示例要具体</strong> - 给出真实的使用场景，不要只说"可以查询天气"</li>
+                    <li><strong>说明限制</strong> - 明确说明 Skill 不能做什么，避免用户误解</li>
+                    <li><strong>错误处理</strong> - 说明常见错误和解决方法</li>
+                </ul>
+
+                <h3>代码质量</h3>
+                <ul>
+                    <li><strong>输入验证</strong> - 检查用户输入，防止错误</li>
+                    <li><strong>错误处理</strong> - 优雅处理异常情况</li>
+                    <li><strong>日志输出</strong> - 提供有用的调试信息</li>
+                </ul>
+
+                <h3>用户体验</h3>
+                <ul>
+                    <li><strong>响应快速</strong> - 避免长时间等待</li>
+                    <li><strong>输出清晰</strong> - 结果要易读易懂</li>
+                    <li><strong>反馈及时</strong> - 长时间操作给出进度提示</li>
+                </ul>
+            </div>
+
+            <!-- 进阶主题 -->
+            <div class="section">
+                <h2>🎓 进阶主题</h2>
+                
+                <h3>使用外部 API</h3>
+                <p>当需要调用外部 API 时，注意：</p>
+                <ul>
+                    <li>在 SKILL.md 中说明需要 API Key</li>
+                    <li>提供获取 API Key 的指引</li>
+                    <li>处理 API 限流和错误</li>
+                </ul>
+
+                <h3>状态持久化</h3>
+                <p>如果 Skill 需要保存状态：</p>
+                <ul>
+                    <li>使用工作区的 data 目录存放数据</li>
+                    <li>使用 JSON 格式存储配置</li>
+                    <li>避免存储敏感信息</li>
+                </ul>
+
+                <h3>多平台兼容</h3>
+                <p>考虑不同操作系统的差异：</p>
+                <ul>
+                    <li>路径分隔符（Windows 用 \，Linux/Mac 用 /）</li>
+                    <li>命令差异（如 Windows 没有 grep）</li>
+                    <li>使用 Python/Node.js 等跨平台语言</li>
+                </ul>
+            </div>
+
+            <!-- 参考资源 -->
+            <div class="section">
+                <h2>📚 参考资源</h2>
+                <ul>
+                    <li><a href="https://github.com/openclaw/openclaw/tree/main/docs" target="_blank">OpenClaw 官方文档</a></li>
+                    <li><a href="https://clawhub.com" target="_blank">ClawHub - Skill 市场</a></li>
+                    <li><a href="https://github.com/openclaw/openclaw/tree/main/skills" target="_blank">官方 Skill 示例</a></li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>OpenClaw 完全入门指南 | 与 OpenClaw 官方无关的爱好者项目</p>
+            <p>最后更新：2026年3月12日</p>
+        </div>
+    </footer>
+</body>
+</html>

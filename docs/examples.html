@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>实用工作流案例 - OpenClaw完全入门指南</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 0;
+        }
+        
+        header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .back-link {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+        }
+        
+        .back-link:hover {
+            opacity: 1;
+        }
+        
+        /* Main Content */
+        main {
+            background: white;
+            padding: 40px 0;
+        }
+        
+        .section {
+            margin-bottom: 50px;
+        }
+        
+        h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+        
+        h3 {
+            color: #764ba2;
+            font-size: 1.3em;
+            margin: 30px 0 15px 0;
+        }
+        
+        h4 {
+            color: #333;
+            font-size: 1.1em;
+            margin: 20px 0 10px 0;
+        }
+        
+        p {
+            margin-bottom: 15px;
+        }
+        
+        /* Info Box */
+        .info {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .info strong {
+            color: #0c5460;
+        }
+        
+        /* Warning Box */
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .warning strong {
+            color: #856404;
+        }
+        
+        /* Code Block */
+        .code-block {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 5px;
+            padding: 15px 20px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+        
+        .code-block code {
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 0.9em;
+            color: #333;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        
+        /* Workflow Card */
+        .workflow-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 4px solid #667eea;
+        }
+        
+        .workflow-card h3 {
+            margin-top: 0;
+            color: #667eea;
+        }
+        
+        .workflow-meta {
+            display: flex;
+            gap: 20px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+        
+        .workflow-meta span {
+            background: #e9ecef;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            color: #666;
+        }
+        
+        .workflow-meta .difficulty-easy {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .workflow-meta .difficulty-medium {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .workflow-meta .difficulty-hard {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        /* Step Box */
+        .step {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 0.9em;
+        }
+        
+        .step h4 {
+            display: inline;
+        }
+        
+        /* Tags */
+        .tags {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+        
+        .tag {
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+        }
+        
+        /* Button */
+        .btn {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 10px 0;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #764ba2;
+        }
+        
+        /* Result Box */
+        .result {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 5px;
+            padding: 15px 20px;
+            margin: 15px 0;
+        }
+        
+        .result strong {
+            color: #155724;
+        }
+        
+        /* Tips List */
+        .tips-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .tips-list li {
+            padding: 10px 0 10px 30px;
+            position: relative;
+        }
+        
+        .tips-list li:before {
+            content: "💡";
+            position: absolute;
+            left: 0;
+        }
+        
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.5em;
+            }
+            
+            .workflow-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="../index.html" class="back-link">← 返回首页</a>
+            <h1>实用工作流案例</h1>
+            <p>真实的使用场景和自动化工作流，让 AI 真正为你工作</p>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- 介绍 -->
+            <div class="section">
+                <h2>🎯 什么是工作流？</h2>
+                <p>工作流（Workflow）是指一系列自动化的任务组合。在 OpenClaw 中，你可以通过配置让 AI 助手自动完成重复性工作，比如：</p>
+                <ul>
+                    <li>每天早上自动获取新闻摘要</li>
+                    <li>收到特定邮件自动回复</li>
+                    <li>定时备份重要文件</li>
+                    <li>监控价格变动并提醒</li>
+                </ul>
+                
+                <div class="info">
+                    <strong>💡 核心概念：</strong>OpenClaw 的 Cron 功能可以定时触发任务，配合各种 Skill，你可以构建强大的自动化工作流。
+                </div>
+            </div>
+
+            <!-- 案例1：每日资讯搜集 -->
+            <div class="section">
+                <div class="workflow-card">
+                    <h3>📰 案例一：每日资讯自动搜集</h3>
+                    <div class="workflow-meta">
+                        <span class="difficulty-easy">难度：简单</span>
+                        <span>⏱️ 15分钟配置</span>
+                        <span>🤖 自动运行</span>
+                    </div>
+                    <p>每天早上 8 点自动搜索科技新闻，生成摘要发送到你的微信/飞书。</p>
+                    
+                    <div class="tags">
+                        <span class="tag">web_search</span>
+                        <span class="tag">cron</span>
+                        <span class="tag">message</span>
+                    </div>
+
+                    <h4>所需 Skill</h4>
+                    <ul>
+                        <li><code>web_search</code> - 网页搜索</li>
+                        <li><code>message</code> - 消息发送（内置）</li>
+                    </ul>
+
+                    <h4>配置步骤</h4>
+                    
+                    <div class="step">
+                        <span class="step-number">1</span>
+                        <h4>安装搜索 Skill</h4>
+                        <div class="code-block">
+                            <code>clawhub install web_search</code>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <span class="step-number">2</span>
+                        <h4>创建定时任务</h4>
+                        <p>在 OpenClaw 配置中添加 Cron 任务：</p>
+                        <div class="code-block">
+                            <code>{
+  "name": "每日科技资讯",
+  "schedule": {
+    "kind": "cron",
+    "expr": "0 8 * * *",
+    "tz": "Asia/Shanghai"
+  },
+  "payload": {
+    "kind": "agentTurn",
+    "message": "搜索今天的科技新闻，重点关注 AI、编程、互联网领域，生成一份简洁的摘要"
+  },
+  "delivery": {
+    "mode": "announce"
+  },
+  "sessionTarget": "isolated"
+}</code>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <span class="step-number">3</span>
+                        <h4>测试运行</h4>
+                        <p>手动触发一次测试：</p>
+                        <div class="code-block">
+                            <code>openclaw cron run 每日科技资讯</code>
+                        </div>
+                    </div>
+
+                    <div class="result">
+                        <strong>✅ 效果：</strong>每天早上 8 点，你会收到一条包含最新科技资讯的消息，无需手动搜索。
+                    </div>
+                </div>
+            </div>
+
+            <!-- 案例2：智能客服自动回复 -->
+            <div class="section">
+                <div class="workflow-card">
+                    <h3>💬 案例二：智能客服自动回复</h3>
+                    <div class="workflow-meta">
+                        <span class="difficulty-medium">难度：中等</span>
+                        <span>⏱️ 30分钟配置</span>
+                        <span>⚡ 实时响应</span>
+                    </div>
+                    <p>自动回复微信群/飞书群中的常见问题，人工只在必要时介入。</p>
+                    
+                    <div class="tags">
+                        <span class="tag">feishu</span>
+                        <span class="tag">wechat</span>
+                        <span class="tag">memory</span>
+                    </div>
+
+                    <h4>工作原理</h4>
+                    <p>OpenClaw 监听群消息，当检测到问题关键词时，自动调用 AI 生成回复。</p>
+
+                    <h4>配置步骤</h4>
+                    
+                    <div class="step">
+                        <span class="step-number">1</span>
+                        <h4>准备知识库</h4>
+                        <p>创建一个 <code>faq.md</code> 文件，包含常见问题和答案：</p>
+                        <div class="code-block">
+                            <code># 常见问题
+
+## 产品价格
+我们的基础版免费，专业版 99元/月。
+
+## 使用时长
+购买后永久有效，无需续费。
+
+## 退款政策
+7天内无理由退款。</code>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <span class="step-number">2</span>
+                        <h4>配置自动回复规则</h4>
+                        <p>在 <code>AGENTS.md</code> 中添加：</p>
+                        <div class="code-block">
+                            <code>## 客服助手规则
+
+当收到群消息时：
+1. 检查消息是否包含问题关键词（价格、费用、退款、怎么用等）
+2. 如果匹配，读取 faq.md 中的相关知识
+3. 生成友好、专业的回复
+4. 发送回复到群里
+
+注意：
+- 不要回复非问题类消息（闲聊、表情等）
+- 不确定的问题回复："这个问题我需要确认一下，稍后人工回复您~"</code>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <span class="step-number">3</span>
+                        <h4>设置触发条件</h4>
+                        <p>在配置中启用群消息监听（以飞书为例）：</p>
+                        <div class="code-block">
+                            <code>{
+  "providers": {
+    "feishu": {
+      "enabled": true,
+      "webhook": true,
+      "groups": ["客服群ID"]
+    }
+  }
+}</code>
+                        </div>
+                    </div>
+
+                    <div class="result">
+                        <strong>✅ 效果：</strong>常见问题自动回复，减少 80% 的人工客服工作量。
+                    </div>
+                </div>
+            </div>
+
+            <!-- 案例3：文件自动整理 -->
+            <div class="section">
+                <div class="workflow-card">
+                    <h3>📁 案例三：下载文件自动整理</h3>
+                    <div class="workflow-meta">
+                        <span class="difficulty-medium">难度：中等</span>
+                        <span>⏱️ 20分钟配置</span>
+                        <span>🤖 自动运行</span>
+                    </div>
+                    <p>每天自动整理下载文件夹，按文件类型分类到不同目录。</p>
+                    
+                    <div class="tags">
+                        <span class="tag">filesystem</span>
+                        <span class="tag">cron</span>
+                    </div>
+
+                    <h4>所需 Skill</h4>
+                    <ul>
+                        <li><code>filesystem</code> - 文件系统操作（内置）</li>
+                    </ul>
+
+                    <h4>配置步骤</h4>
+                    
+                    <div class="step">
+                        <span class="step-number">1</span>
+                        <h4>创建整理脚本</h4>
+                        <p>在工作区创建 <code>scripts/organize_downloads.sh</code>：</p>
+                        <div class="code-block">
+                            <code>#!/bin/bash
+
+DOWNLOADS="$HOME/Downloads"
+
+# 创建分类目录
+mkdir -p "$DOWNLOADS/图片" "$DOWNLOADS/文档" "$DOWNLOADS/压缩包" "$DOWNLOADS/视频" "$DOWNLOADS/其他"
+
+# 移动文件
+mv "$DOWNLOADS"/*.{jpg,jpeg,png,gif,webp,bmp} "$DOWNLOADS/图片/" 2>/dev/null
+mv "$DOWNLOADS"/*.{pdf,doc,docx,xls,xlsx,ppt,pptx,txt,md} "$DOWNLOADS/文档/" 2>/dev/null
+mv "$DOWNLOADS"/*.{zip,rar,7z,tar,gz} "$DOWNLOADS/压缩包/" 2>/dev/null
+mv "$DOWNLOADS"/*.{mp4,avi,mkv,mov,wmv} "$DOWNLOADS/视频/" 2>/dev/null
+
+echo "整理完成！"</code>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <span class="step-number">2</span>
+                        <h4>添加执行权限</h4>
+                        <div class="code-block">
+                            <code>chmod +x scripts/organize_downloads.sh</code>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <span class="step-number">3</span>
+                        <h4>创建定时任务</h4>
+                        <div class="code-block">
+                            <code>{
+  "name": "整理下载文件夹",
+  "schedule": {
+    "kind": "cron",
+    "expr": "0 22 * * *",
+    "tz": "Asia/Shanghai"
+  },
+  "payload": {
+    "kind": "systemEvent",
+    "text": "执行脚本 scripts/organize_downloads.sh"
+  },
+  "sessionTarget": "main"
+}</code>
+                        </div>
+                    </div>
+
+                    <div class="result">
+                        <strong>✅ 效果：</strong>每天晚上 10 点，下载文件夹自动按类型整理，再也不用手动分类了。
+                    </div>
+                </div>
+            </div>
+
+            <!-- 案例4：价格监控提醒 -->
+            <div class="section">
+                <div class="workflow-card">
+                    <h3>💰 案例四：商品价格监控提醒</h3>
+                    <div class="workflow-meta">
+                        <span class="difficulty-hard">难度：较难</span>
+                        <span>⏱️ 45分钟配置</span>
+                        <span>🤖 自动运行</span>
+                    </div>
+                    <p>监控指定商品的价格，降价时立即通知你。</p>
+                    
+                    <div class="tags">
+                        <span class="tag">browser</span>
+                        <span class="tag">cron</span>
+                        <span class="tag">message</span>
+                    </div>
+
+                    <h4>所需 Skill</h4>
+                    <ul>
+                        <li><code>browser</code> - 浏览器自动化</li>
+                        <li><code>message</code> - 消息发送</li>
+                    </ul>
+
+                    <h4>配置步骤</h4>
+                    
+                    <div class="step">
+                        <span class="step-number">1</span>
+                        <h4>创建价格监控脚本</h4>
+                        <p>在工作区创建 <code>scripts/price_monitor.py</code>：</p>
+                        <div class="code-block">
+                            <code>import json
+import re
+
+def check_price():
+    # 使用 browser skill 获取页面
+    # 这里以京东为例
+    url = "https://item.jd.com/12345678.html"  # 替换为实际商品链接
+    
+    # 价格存储文件
+    price_file = "data/price_history.json"
+    
+    # 读取历史价格
+    try:
+        with open(price_file, 'r') as f:
+            history = json.load(f)
+    except:
+        history = {"last_price": None}
+    
+    return history["last_price"]
+
+if __name__ == "__main__":
+    check_price()</code>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <span class="step-number">2</span>
+                        <h4>配置定时检查</h4>
+                        <div class="code-block">
+                            <code>{
+  "name": "价格监控",
+  "schedule": {
+    "kind": "every",
+    "everyMs": 3600000
+  },
+  "payload": {
+    "kind": "agentTurn",
+    "message": "检查商品 https://item.jd.com/12345678.html 的当前价格，与历史价格对比，如果降价了请通知我"
+  },
+  "sessionTarget": "isolated"
+}</code>
+                        </div>
+                        <div class="info">
+                            <strong>说明：</strong>这里使用 <code>everyMs: 3600000</code> 表示每小时检查一次（1小时 = 3600000毫秒）。
+                        </div>
+                    </div>
+
+                    <div class="result">
+                        <strong>✅ 效果：</strong>商品降价时立即收到通知，再也不会错过优惠了。
+                    </div>
+                </div>
+            </div>
+
+            <!-- 案例5：周报自动生成 -->
+            <div class="section">
+                <div class="workflow-card">
+                    <h3>📊 案例五：周报自动生成</h3>
+                    <div class="workflow-meta">
+                        <span class="difficulty-medium">难度：中等</span>
+                        <span>⏱️ 30分钟配置</span>
+                        <span>🤖 自动运行</span>
+                    </div>
+                    <p>每周五自动汇总本周工作，生成周报草稿。</p>
+                    
+                    <div class="tags">
+                        <span class="tag">memory</span>
+                        <span class="tag">cron</span>
+                        <span class="tag">feishu_doc</span>
+                    </div>
+
+                    <h4>工作原理</h4>
+                    <p>利用 OpenClaw 的 memory 功能记录每日工作，周五自动汇总生成周报。</p>
+
+                    <h4>配置步骤</h4>
+                    
+                    <div class="step">
+                        <span class="step-number">1</span>
+                        <h4>日常记录工作</h4>
+                        <p>每天下班前告诉 OpenClaw：</p>
+                        <div class="code-block">
+                            <code>记录今日工作：完成了 xxx 功能开发，修复了 yyy bug，参加了 zzz 会议</code>
+                        </div>
+                        <p>OpenClaw 会自动将这条记录保存到当天的 memory 文件中。</p>
+                    </div>
+
+                    <div class="step">
+                        <span class="step-number">2</span>
+                        <h4>创建周报生成任务</h4>
+                        <div class="code-block">
+                            <code>{
+  "name": "自动生成周报",
+  "schedule": {
+    "kind": "cron",
+    "expr": "0 17 * * 5",
+    "tz": "Asia/Shanghai"
+  },
+  "payload": {
+    "kind": "agentTurn",
+    "message": "请读取本周（周一至周五）的 memory 文件，汇总工作内容，生成一份周报，包含：1.本周完成的主要工作 2.遇到的问题和解决方案 3.下周计划"
+  },
+  "delivery": {
+    "mode": "announce"
+  },
+  "sessionTarget": "isolated"
+}</code>
+                        </div>
+                        <div class="info">
+                            <strong>说明：</strong><code>0 17 * * 5</code> 表示每周五下午 5 点执行。
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <span class="step-number">3</span>
+                        <h4>（可选）自动创建飞书文档</h4>
+                        <p>安装飞书文档 Skill，让周报自动创建为飞书文档：</p>
+                        <div class="code-block">
+                            <code>clawhub install feishu_doc</code>
+                        </div>
+                    </div>
+
+                    <div class="result">
+                        <strong>✅ 效果：</strong>每周五自动收到周报草稿，稍作修改即可提交，节省大量时间。
+                    </div>
+                </div>
+            </div>
+
+            <!-- 进阶技巧 -->
+            <div class="section">
+                <h2>🚀 进阶技巧</h2>
+                
+                <h3>工作流组合</h3>
+                <p>多个简单的工作流可以组合成复杂的自动化系统。例如：</p>
+                <ul>
+                    <li>资讯搜集 + 摘要生成 + 飞书文档 = 自动知识库</li>
+                    <li>文件整理 + 云盘同步 + 定时清理 = 自动备份系统</li>
+                    <li>价格监控 + 消息提醒 + 购买建议 = 智能购物助手</li>
+                </ul>
+
+                <h3>调试技巧</h3>
+                <ul class="tips-list">
+                    <li>使用 <code>openclaw cron run &lt;job-name&gt;</code> 手动触发测试</li>
+                    <li>查看日志：<code>openclaw logs</code> 排查问题</li>
+                    <li>先在小范围内测试，确认无误后再全量运行</li>
+                    <li>使用 <code>sessionTarget: "isolated"</code> 避免影响主会话</li>
+                </ul>
+
+                <h3>性能优化</h3>
+                <ul>
+                    <li>避免过于频繁的定时任务（建议最短间隔 5 分钟）</li>
+                    <li>长时间运行的任务使用后台模式</li>
+                    <li>大量数据处理时考虑分批执行</li>
+                </ul>
+            </div>
+
+            <!-- 下一步 -->
+            <div class="section">
+                <h2>📚 继续学习</h2>
+                <p>掌握了工作流的基础后，你可以：</p>
+                <ul>
+                    <li><a href="skill-dev.html">学习开发自己的 Skill</a> - 定制专属功能</li>
+                    <li><a href="advanced.html">查看进阶优化指南</a> - 提升效率和安全性</li>
+                    <li>访问 <a href="https://clawhub.com" target="_blank">ClawHub</a> - 发现更多 Skill</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>OpenClaw 完全入门指南 | 与 OpenClaw 官方无关的爱好者项目</p>
+            <p>最后更新：2026年3月12日</p>
+        </div>
+    </footer>
+</body>
+</html>

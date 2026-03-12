@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Windows 安装指南 - OpenClaw完全入门指南</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 0;
+        }
+        
+        header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .back-link {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+        }
+        
+        .back-link:hover {
+            opacity: 1;
+        }
+        
+        /* Main Content */
+        main {
+            background: white;
+            padding: 40px 0;
+        }
+        
+        .section {
+            margin-bottom: 50px;
+        }
+        
+        h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+        
+        h3 {
+            color: #764ba2;
+            font-size: 1.3em;
+            margin: 30px 0 15px 0;
+        }
+        
+        p {
+            margin-bottom: 15px;
+        }
+        
+        /* Warning Box */
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .warning strong {
+            color: #856404;
+        }
+        
+        /* Info Box */
+        .info {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .info strong {
+            color: #0c5460;
+        }
+        
+        /* Code Block */
+        .code-block {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 5px;
+            padding: 15px 20px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+        
+        .code-block code {
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 0.9em;
+            color: #333;
+        }
+        
+        /* Step Box */
+        .step {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 4px solid #667eea;
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 35px;
+            height: 35px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .step h4 {
+            display: inline;
+            color: #667eea;
+            font-size: 1.2em;
+        }
+        
+        /* Check List */
+        .check-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .check-list li {
+            padding: 10px 0 10px 30px;
+            position: relative;
+        }
+        
+        .check-list li:before {
+            content: "☐";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .check-list li.checked:before {
+            content: "☑";
+            color: #4caf50;
+        }
+        
+        /* Error Box */
+        .error-box {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            border-radius: 5px;
+            padding: 15px 20px;
+            margin: 15px 0;
+        }
+        
+        .error-box strong {
+            color: #721c24;
+        }
+        
+        .solution {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 5px;
+            padding: 15px 20px;
+            margin: 10px 0 15px 0;
+        }
+        
+        .solution strong {
+            color: #155724;
+        }
+        
+        /* Button */
+        .btn {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 10px 0;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #764ba2;
+        }
+        
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+        }
+        
+        tr:hover {
+            background: #f5f5f5;
+        }
+        
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.5em;
+            }
+            
+            .step {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="../index.html" class="back-link">← 返回首页</a>
+            <h1>Windows 安装指南</h1>
+            <p>在 Windows 上安装 OpenClaw 的完整教程</p>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- 系统要求 -->
+            <div class="section">
+                <h2>🖥️ 系统要求</h2>
+                <p>在开始安装之前，请确认你的电脑满足以下要求：</p>
+                
+                <table>
+                    <tr>
+                        <th>项目</th>
+                        <th>最低要求</th>
+                        <th>推荐配置</th>
+                    </tr>
+                    <tr>
+                        <td>操作系统</td>
+                        <td>Windows 10</td>
+                        <td>Windows 11</td>
+                    </tr>
+                    <tr>
+                        <td>内存</td>
+                        <td>8 GB</td>
+                        <td>16 GB 或更多</td>
+                    </tr>
+                    <tr>
+                        <td>存储空间</td>
+                        <td>2 GB</td>
+                        <td>5 GB 或更多</td>
+                    </tr>
+                    <tr>
+                        <td>网络</td>
+                        <td colspan="2">需要稳定的互联网连接</td>
+                    </tr>
+                </table>
+
+                <div class="warning">
+                    <strong>⚠️ 重要提示：</strong>Windows 用户推荐使用 WSL2（Windows Subsystem for Linux）来运行 OpenClaw，这样可以获得最佳的兼容性和性能。本教程将主要介绍 WSL2 方案。
+                </div>
+            </div>
+
+            <!-- 安装前准备 -->
+            <div class="section">
+                <h2>📋 安装前准备清单</h2>
+                <p>请确保你已经完成以下准备工作：</p>
+                
+                <ul class="check-list">
+                    <li>Windows 10 版本 2004 或更高（Windows 11 更好）</li>
+                    <li>管理员权限（安装软件需要）</li>
+                    <li>稳定的网络连接</li>
+                    <li>约30分钟的时间</li>
+                </ul>
+            </div>
+
+            <!-- 方案选择 -->
+            <div class="section">
+                <h2>🛠️ 选择安装方案</h2>
+                <p>Windows 用户有两种安装方案可选：</p>
+                
+                <h3>方案一：WSL2 安装（推荐）</h3>
+                <p>在 Windows 内置的 Linux 子系统中运行 OpenClaw，兼容性最好，功能最全。</p>
+                <p><strong>适合：</strong>大多数用户，特别是想要完整体验的用户</p>
+                
+                <h3>方案二：PowerShell 安装</h3>
+                <p>直接在 Windows 环境中运行，无需安装 WSL2。</p>
+                <p><strong>适合：</strong>不想安装 WSL2，或电脑配置较低的用户</p>
+                
+                <div class="info">
+                    <strong>💡 建议：</strong>如果你是第一次安装，强烈建议选择方案一（WSL2）。虽然多几个步骤，但后续使用会更顺畅，遇到问题也更容易找到解决方案。
+                </div>
+            </div>
+
+            <!-- 方案一：WSL2 安装 -->
+            <div class="section">
+                <h2>📦 方案一：WSL2 安装（推荐）</h2>
+                
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <h4>启用 WSL2</h4>
+                    <p>以管理员身份打开 PowerShell，运行以下命令：</p>
+                    <div class="code-block">
+                        <code>wsl --install</code>
+                    </div>
+                    <p>这个命令会自动安装 WSL2 和默认的 Ubuntu 发行版。</p>
+                    <div class="info">
+                        <strong>提示：</strong>如果提示 "wsl 不是内部或外部命令"，说明你的 Windows 版本可能太旧，需要先更新系统。
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <h4>重启电脑</h4>
+                    <p>安装完成后，系统会提示你重启电脑。请保存好所有工作，然后重启。</p>
+                    <p>重启后，Ubuntu 会自动开始安装，按照提示设置用户名和密码。</p>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <h4>更新 Ubuntu 系统</h4>
+                    <p>打开 Ubuntu 终端，运行以下命令更新系统：</p>
+                    <div class="code-block">
+                        <code>sudo apt update && sudo apt upgrade -y</code>
+                    </div>
+                    <p>输入你刚才设置的密码（输入时不会显示，这是正常的）。</p>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <h4>安装 Node.js</h4>
+                    <p>OpenClaw 需要 Node.js 22 或更高版本。运行以下命令安装：</p>
+                    <div class="code-block">
+                        <code># 安装 Node.js 22<br>
+curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -<br>
+sudo apt install -y nodejs</code>
+                    </div>
+                    <p>安装完成后，验证 Node.js 版本：</p>
+                    <div class="code-block">
+                        <code>node --version</code>
+                    </div>
+                    <p>应该显示 v22.x.x 或更高版本。</p>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">5</span>
+                    <h4>安装 Git</h4>
+                    <p>运行以下命令安装 Git：</p>
+                    <div class="code-block">
+                        <code>sudo apt install -y git</code>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">6</span>
+                    <h4>安装 OpenClaw</h4>
+                    <p>使用 npm 安装 OpenClaw：</p>
+                    <div class="code-block">
+                        <code>npm install -g openclaw</code>
+                    </div>
+                    <p>等待安装完成，这可能需要几分钟时间。</p>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">7</span>
+                    <h4>初始化配置</h4>
+                    <p>运行以下命令初始化 OpenClaw：</p>
+                    <div class="code-block">
+                        <code>openclaw init</code>
+                    </div>
+                    <p>按照提示完成初始化设置，包括：</p>
+                    <ul>
+                        <li>选择工作目录</li>
+                        <li>配置 AI 模型（可以选择 DeepSeek、OpenAI 等）</li>
+                        <li>设置消息平台（可以先跳过，后续再配置）</li>
+                    </ul>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">8</span>
+                    <h4>启动 OpenClaw</h4>
+                    <p>运行以下命令启动 OpenClaw：</p>
+                    <div class="code-block">
+                        <code>openclaw start</code>
+                    </div>
+                    <p>如果看到 "Gateway started" 的提示，说明启动成功！</p>
+                </div>
+            </div>
+
+            <!-- 常见问题 -->
+            <div class="section">
+                <h2>❌ 常见问题及解决</h2>
+                
+                <div class="error-box">
+                    <strong>问题：WSL2 安装失败，提示 "Virtualization is not enabled"</strong>
+                </div>
+                <div class="solution">
+                    <strong>解决方案：</strong>需要在 BIOS 中启用虚拟化功能。重启电脑，进入 BIOS 设置（通常是按 F2、F10 或 Del 键），找到 "Virtualization Technology" 或 "Intel VT-x/AMD-V" 选项，将其启用，保存并退出。
+                </div>
+
+                <div class="error-box">
+                    <strong>问题：npm install 报错，提示权限不足</strong>
+                </div>
+                <div class="solution">
+                    <strong>解决方案：</strong>尝试使用 sudo 运行命令：<code>sudo npm install -g openclaw</code>。如果仍然失败，可能是 npm 配置问题，可以尝试：<code>sudo npm install -g openclaw --unsafe-perm</code>
+                </div>
+
+                <div class="error-box">
+                    <strong>问题：openclaw start 后无法访问</strong>
+                </div>
+                <div class="solution">
+                    <strong>解决方案：</strong>检查是否有防火墙阻止。WSL2 的端口默认会映射到 Windows，但如果防火墙阻止了，就无法访问。可以尝试暂时关闭防火墙测试，或在防火墙中添加例外规则。
+                </div>
+
+                <div class="error-box">
+                    <strong>问题：Node.js 版本过低</strong>
+                </div>
+                <div class="solution">
+                    <strong>解决方案：</strong>OpenClaw 需要 Node.js 22+。如果系统自带的 Node.js 版本过低，按照步骤4的方法重新安装最新版本。
+                </div>
+            </div>
+
+            <!-- 下一步 -->
+            <div class="section">
+                <h2>✅ 安装完成！下一步</h2>
+                <p>恭喜！你已经成功在 Windows 上安装了 OpenClaw。接下来：</p>
+                
+                <ol>
+                    <li><strong>配置消息平台</strong> - 连接微信、飞书、Telegram 等</li>
+                    <li><strong>安装第一个 Skill</strong> - 让 AI 拥有更多能力</li>
+                    <li><strong>尝试第一个对话</strong> - 发送消息测试</li>
+                </ol>
+                
+                <a href="platforms.html" class="btn">继续：配置消息平台 →</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>OpenClaw 完全入门指南 | 与 OpenClaw 官方无关的爱好者项目</p>
+            <p>最后更新：2026年3月11日</p>
+        </div>
+    </footer>
+</body>
+</html>
