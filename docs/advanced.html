@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>进阶优化 - OpenClaw完全入门指南</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 0;
+        }
+        
+        header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .back-link {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+        }
+        
+        .back-link:hover {
+            opacity: 1;
+        }
+        
+        /* Main Content */
+        main {
+            background: white;
+            padding: 40px 0;
+        }
+        
+        .section {
+            margin-bottom: 50px;
+        }
+        
+        h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+        
+        h3 {
+            color: #764ba2;
+            font-size: 1.3em;
+            margin: 30px 0 15px 0;
+        }
+        
+        h4 {
+            color: #333;
+            font-size: 1.1em;
+            margin: 20px 0 10px 0;
+        }
+        
+        p {
+            margin-bottom: 15px;
+        }
+        
+        /* Info Box */
+        .info {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .info strong {
+            color: #0c5460;
+        }
+        
+        /* Warning Box */
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .warning strong {
+            color: #856404;
+        }
+        
+        /* Code Block */
+        .code-block {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 5px;
+            padding: 15px 20px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+        
+        .code-block code {
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 0.9em;
+            color: #333;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        
+        /* Step Box */
+        .step {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 4px solid #667eea;
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 35px;
+            height: 35px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .step h4 {
+            display: inline;
+            color: #667eea;
+            font-size: 1.2em;
+        }
+        
+        /* Tip Card */
+        .tip-card {
+            background: #f0f4ff;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+        }
+        
+        .tip-card h4 {
+            margin-top: 0;
+            color: #667eea;
+        }
+        
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+        }
+        
+        tr:hover {
+            background: #f5f5f5;
+        }
+        
+        /* Button */
+        .btn {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 10px 0;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #764ba2;
+        }
+        
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="../index.html" class="back-link">← 返回首页</a>
+            <h1>进阶优化</h1>
+            <p>让你的 OpenClaw 更高效、更安全</p>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- 性能优化 -->
+            <div class="section">
+                <h2>⚡ 性能优化</h2>
+                
+                <h3>1. 模型选择优化</h3>
+                <p>不同的 AI 模型有不同的特点和速度：</p>
+                <table>
+                    <tr>
+                        <th>模型</th>
+                        <th>速度</th>
+                        <th>质量</th>
+                        <th>适用场景</th>
+                    </tr>
+                    <tr>
+                        <td>DeepSeek-V3</td>
+                        <td>快</td>
+                        <td>高</td>
+                        <td>日常使用首选</td>
+                    </tr>
+                    <tr>
+                        <td>DeepSeek-R1</td>
+                        <td>中等</td>
+                        <td>很高</td>
+                        <td>复杂推理任务</td>
+                    </tr>
+                    <tr>
+                        <td>GPT-4o</td>
+                        <td>快</td>
+                        <td>很高</td>
+                        <td>多模态任务</td>
+                    </tr>
+                    <tr>
+                        <td>GPT-4o-mini</td>
+                        <td>很快</td>
+                        <td>高</td>
+                        <td>简单任务、低成本</td>
+                    </tr>
+                </table>
+
+                <h3>2. 并发控制</h3>
+                <p>如果同时处理多个请求，可以调整并发设置：</p>
+                <div class="code-block">
+                    <code>{
+  "gateway": {
+    "maxConcurrent": 5,
+    "timeout": 60000
+  }
+}</code>
+                </div>
+
+                <h3>3. 缓存配置</h3>
+                <p>启用响应缓存可以减少重复请求：</p>
+                <div class="code-block">
+                    <code>{
+  "cache": {
+    "enabled": true,
+    "ttl": 3600
+  }
+}</code>
+                </div>
+
+                <h3>4. Skill 懒加载</h3>
+                <p>只加载需要的 Skill，减少启动时间：</p>
+                <div class="code-block">
+                    <code>{
+  "skills": {
+    "lazyLoad": true,
+    "preload": ["web_search", "message"]
+  }
+}</code>
+                </div>
+            </div>
+
+            <!-- 安全设置 -->
+            <div class="section">
+                <h2>🔒 安全设置</h2>
+                
+                <h3>1. API Key 保护</h3>
+                <div class="warning">
+                    <strong>⚠️ 重要：</strong>永远不要将 API Key 提交到 GitHub 或分享给他人！
+                </div>
+                
+                <p>使用环境变量存储敏感信息：</p>
+                <div class="code-block">
+                    <code># 在 ~/.bashrc 或 ~/.zshrc 中添加
+export DEEPSEEK_API_KEY="your-key-here"
+export OPENAI_API_KEY="your-key-here"
+
+# 在 config.json 中引用
+{
+  "models": {
+    "deepseek": {
+      "apiKey": "${DEEPSEEK_API_KEY}"
+    }
+  }
+}</code>
+                </div>
+
+                <h3>2. 访问控制</h3>
+                <p>限制网页版的访问权限：</p>
+                <div class="code-block">
+                    <code>{
+  "providers": {
+    "webchat": {
+      "enabled": true,
+      "auth": {
+        "enabled": true,
+        "username": "admin",
+        "password": "your-secure-password"
+      }
+    }
+  }
+}</code>
+                </div>
+
+                <h3>3. 命令白名单</h3>
+                <p>限制 AI 可以执行的系统命令：</p>
+                <div class="code-block">
+                    <code>{
+  "security": {
+    "allowedCommands": ["ls", "cat", "grep", "curl"],
+    "blockedCommands": ["rm", "mv", "dd", "mkfs"]
+  }
+}</code>
+                </div>
+
+                <h3>4. 网络隔离</h3>
+                <p>如果部署在服务器上，建议：</p>
+                <ul>
+                    <li>使用防火墙限制端口访问</li>
+                    <li>配置反向代理（Nginx）添加 HTTPS</li>
+                    <li>使用 VPN 或内网访问</li>
+                </ul>
+            </div>
+
+            <!-- 备份恢复 -->
+            <div class="section">
+                <h2>💾 备份与恢复</h2>
+                
+                <h3>自动备份脚本</h3>
+                <p>创建每日自动备份：</p>
+                <div class="code-block">
+                    <code>#!/bin/bash
+# backup.sh
+
+BACKUP_DIR="$HOME/backups/openclaw"
+DATE=$(date +%Y%m%d_%H%M%S)
+
+mkdir -p "$BACKUP_DIR"
+
+# 备份配置和数据
+tar -czf "$BACKUP_DIR/openclaw_$DATE.tar.gz" \
+  ~/.openclaw/config.json \
+  ~/.openclaw/workspace/memory/ \
+  ~/.openclaw/workspace/skills/
+
+# 保留最近 7 天的备份
+find "$BACKUP_DIR" -name "openclaw_*.tar.gz" -mtime +7 -delete
+
+echo "备份完成: $BACKUP_DIR/openclaw_$DATE.tar.gz"</code>
+                </div>
+
+                <h3>添加定时任务</h3>
+                <div class="code-block">
+                    <code># 每天凌晨 3 点备份
+0 3 * * * /path/to/backup.sh >> /var/log/openclaw-backup.log 2>&1</code>
+                </div>
+
+                <h3>恢复备份</h3>
+                <div class="code-block">
+                    <code># 停止 OpenClaw
+openclaw stop
+
+# 解压备份
+tar -xzf openclaw_20260312_030000.tar.gz -C /
+
+# 重启
+openclaw start</code>
+                </div>
+            </div>
+
+            <!-- 多实例管理 -->
+            <div class="section">
+                <h2>🖥️ 多实例管理</h2>
+                
+                <p>如果需要在同一台机器上运行多个 OpenClaw 实例（如区分工作和个人）：</p>
+
+                <h3>1. 使用不同工作目录</h3>
+                <div class="code-block">
+                    <code># 实例1 - 工作
+OPENCLAW_HOME=~/.openclaw-work openclaw start
+
+# 实例2 - 个人
+OPENCLAW_HOME=~/.openclaw-personal openclaw start</code>
+                </div>
+
+                <h3>2. 使用不同端口</h3>
+                <div class="code-block">
+                    <code># 实例1配置
+{
+  "providers": {
+    "webchat": {
+      "port": 3001
+    }
+  }
+}
+
+# 实例2配置
+{
+  "providers": {
+    "webchat": {
+      "port": 3002
+    }
+  }
+}</code>
+                </div>
+
+                <h3>3. 使用 Docker（推荐）</h3>
+                <div class="code-block">
+                    <code># docker-compose.yml
+version: '3'
+services:
+  openclaw-work:
+    image: openclaw/openclaw
+    ports:
+      - "3001:3000"
+    volumes:
+      - ./work:/data
+      
+  openclaw-personal:
+    image: openclaw/openclaw
+    ports:
+      - "3002:3000"
+    volumes:
+      - ./personal:/data</code>
+                </div>
+            </div>
+
+            <!-- 监控告警 -->
+            <div class="section">
+                <h2>📊 监控与告警</h2>
+                
+                <h3>健康检查</h3>
+                <p>添加健康检查端点：</p>
+                <div class="code-block">
+                    <code>{
+  "gateway": {
+    "healthCheck": {
+      "enabled": true,
+      "path": "/health"
+    }
+  }
+}</code>
+                </div>
+
+                <h3>日志监控</h3>
+                <p>使用工具监控错误日志：</p>
+                <div class="code-block">
+                    <code># 使用 logrotate 管理日志
+# /etc/logrotate.d/openclaw
+~/.openclaw/logs/*.log {
+    daily
+    rotate 7
+    compress
+    missingok
+    notifempty
+}</code>
+                </div>
+
+                <h3>告警通知</h3>
+                <p>配置异常告警：</p>
+                <div class="code-block">
+                    <code>{
+  "alerts": {
+    "enabled": true,
+    "channels": ["telegram"],
+    "rules": [
+      {
+        "name": "服务离线",
+        "condition": "gateway.status != 'running'",
+        "notify": true
+      }
+    ]
+  }
+}</code>
+                </div>
+            </div>
+
+            <!-- 故障排查 -->
+            <div class="section">
+                <h2>🔧 故障排查工具</h2>
+                
+                <div class="tip-card">
+                    <h4>查看系统状态</h4>
+                    <div class="code-block">
+                        <code>openclaw status</code>
+                    </div>
+                </div>
+
+                <div class="tip-card">
+                    <h4>查看实时日志</h4>
+                    <div class="code-block">
+                        <code>openclaw logs -f</code>
+                    </div>
+                </div>
+
+                <div class="tip-card">
+                    <h4>检查配置是否正确</h4>
+                    <div class="code-block">
+                        <code>openclaw config validate</code>
+                    </div>
+                </div>
+
+                <div class="tip-card">
+                    <h4>测试模型连接</h4>
+                    <div class="code-block">
+                        <code>openclaw model test</code>
+                    </div>
+                </div>
+
+                <div class="tip-card">
+                    <h4>清理缓存</h4>
+                    <div class="code-block">
+                        <code>openclaw cache clear</code>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 下一步 -->
+            <div class="section">
+                <h2>📚 继续深入学习</h2>
+                <ul>
+                    <li><a href="skill-dev.html">开发自己的 Skill</a> - 创建专属功能</li>
+                    <li><a href="examples.html">更多实用案例</a> - 高级自动化工作流</li>
+                    <li><a href="https://github.com/openclaw/openclaw" target="_blank">OpenClaw 源码</a> - 深入了解原理</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>OpenClaw 完全入门指南 | 与 OpenClaw 官方无关的爱好者项目</p>
+            <p>最后更新：2026年3月12日</p>
+        </div>
+    </footer>
+</body>
+</html>

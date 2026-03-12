@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill 使用指南 - OpenClaw完全入门指南</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 0;
+        }
+        
+        header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .back-link {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+        }
+        
+        .back-link:hover {
+            opacity: 1;
+        }
+        
+        /* Main Content */
+        main {
+            background: white;
+            padding: 40px 0;
+        }
+        
+        .section {
+            margin-bottom: 50px;
+        }
+        
+        h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+        
+        h3 {
+            color: #764ba2;
+            font-size: 1.3em;
+            margin: 30px 0 15px 0;
+        }
+        
+        h4 {
+            color: #333;
+            font-size: 1.1em;
+            margin: 20px 0 10px 0;
+        }
+        
+        p {
+            margin-bottom: 15px;
+        }
+        
+        /* Info Box */
+        .info {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .info strong {
+            color: #0c5460;
+        }
+        
+        /* Warning Box */
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .warning strong {
+            color: #856404;
+        }
+        
+        /* Code Block */
+        .code-block {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 5px;
+            padding: 15px 20px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+        
+        .code-block code {
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 0.9em;
+            color: #333;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        
+        /* Step Box */
+        .step {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 4px solid #667eea;
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 35px;
+            height: 35px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .step h4 {
+            display: inline;
+            color: #667eea;
+            font-size: 1.2em;
+        }
+        
+        /* Skill Card */
+        .skill-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+        }
+        
+        .skill-card h4 {
+            margin-top: 0;
+            color: #667eea;
+        }
+        
+        .skill-card .meta {
+            color: #666;
+            font-size: 0.9em;
+            margin: 10px 0;
+        }
+        
+        /* Tags */
+        .tags {
+            display: flex;
+            gap: 10px;
+            margin: 10px 0;
+            flex-wrap: wrap;
+        }
+        
+        .tag {
+            background: #667eea;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8em;
+        }
+        
+        /* Button */
+        .btn {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 10px 0;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #764ba2;
+        }
+        
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="../index.html" class="back-link">← 返回首页</a>
+            <h1>Skill 使用指南</h1>
+            <p>安装和管理技能，扩展 AI 的能力</p>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- 什么是 Skill -->
+            <div class="section">
+                <h2>🧩 什么是 Skill？</h2>
+                <p>Skill（技能）是 OpenClaw 的扩展模块，它让 AI 助手能够执行特定的任务。比如：</p>
+                <ul>
+                    <li><strong>web_search</strong> - 搜索网页信息</li>
+                    <li><strong>browser</strong> - 控制浏览器自动化</li>
+                    <li><strong>feishu_doc</strong> - 操作飞书文档</li>
+                    <li><strong>github</strong> - 与 GitHub 交互</li>
+                </ul>
+                
+                <div class="info">
+                    <strong>💡 类比理解：</strong>如果把 OpenClaw 比作智能手机，Skill 就是手机上的 App。安装不同的 Skill，AI 就能做不同的事情。
+                </div>
+            </div>
+
+            <!-- 安装 Skill -->
+            <div class="section">
+                <h2>📦 安装你的第一个 Skill</h2>
+                
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <h4>浏览 Skill 市场</h4>
+                    <p>访问 <a href="https://clawhub.com" target="_blank">ClawHub</a> 浏览可用的 Skill，或者使用命令行搜索：</p>
+                    <div class="code-block">
+                        <code>clawhub search 搜索</code>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <h4>安装 Skill</h4>
+                    <p>找到想要的 Skill 后，使用以下命令安装：</p>
+                    <div class="code-block">
+                        <code>clawhub install web_search</code>
+                    </div>
+                    <p>安装完成后，AI 会自动加载这个 Skill。</p>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <h4>测试使用</h4>
+                    <p>向 AI 发送消息测试：</p>
+                    <div class="code-block">
+                        <code>搜索一下 OpenClaw 的最新消息</code>
+                    </div>
+                    <p>如果 AI 返回搜索结果，说明 Skill 安装成功！</p>
+                </div>
+            </div>
+
+            <!-- 推荐 Skill -->
+            <div class="section">
+                <h2>⭐ 10个必装 Skill 推荐</h2>
+                
+                <div class="skill-card">
+                    <h4>🔍 web_search</h4>
+                    <div class="meta">网页搜索 | 难度：⭐ | 必备指数：⭐⭐⭐⭐⭐</div>
+                    <p>让 AI 能够搜索互联网信息，获取最新资讯。</p>
+                    <div class="code-block">
+                        <code>clawhub install web_search</code>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h4>🌐 browser</h4>
+                    <div class="meta">浏览器自动化 | 难度：⭐⭐ | 必备指数：⭐⭐⭐⭐</div>
+                    <p>控制浏览器访问网页、填写表单、截图等。</p>
+                    <div class="code-block">
+                        <code>clawhub install browser</code>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h4>📄 feishu_doc</h4>
+                    <div class="meta">飞书文档 | 难度：⭐⭐ | 必备指数：⭐⭐⭐⭐</div>
+                    <p>读写飞书文档、表格，适合团队协作。</p>
+                    <div class="code-block">
+                        <code>clawhub install feishu_doc</code>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h4>📊 github</h4>
+                    <div class="meta">GitHub 操作 | 难度：⭐⭐ | 必备指数：⭐⭐⭐</div>
+                    <p>查看代码仓库、Issue、PR 状态。</p>
+                    <div class="code-block">
+                        <code>clawhub install github</code>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h4>🌤️ weather</h4>
+                    <div class="meta">天气查询 | 难度：⭐ | 必备指数：⭐⭐⭐</div>
+                    <p>查询各地天气，无需 API Key。</p>
+                    <div class="code-block">
+                        <code>clawhub install weather</code>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h4>📰 summarize</h4>
+                    <div class="meta">内容摘要 | 难度：⭐ | 必备指数：⭐⭐⭐⭐</div>
+                    <p>自动总结网页、PDF、视频内容。</p>
+                    <div class="code-block">
+                        <code>clawhub install summarize</code>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h4>📅 calendar</h4>
+                    <div class="meta">日历管理 | 难度：⭐⭐ | 必备指数：⭐⭐⭐</div>
+                    <p>查看日程、创建提醒。</p>
+                    <div class="code-block">
+                        <code>clawhub install calendar</code>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h4>🔔 reminder</h4>
+                    <div class="meta">定时提醒 | 难度：⭐ | 必备指数：⭐⭐⭐⭐</div>
+                    <p>设置一次性或周期性提醒。</p>
+                    <div class="code-block">
+                        <code>clawhub install reminder</code>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h4>💻 system</h4>
+                    <div class="meta">系统操作 | 难度：⭐⭐ | 必备指数：⭐⭐⭐</div>
+                    <p>执行系统命令、管理文件。</p>
+                    <div class="code-block">
+                        <code>clawhub install system</code>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h4>🎨 image</h4>
+                    <div class="meta">图像处理 | 难度：⭐⭐ | 必备指数：⭐⭐⭐</div>
+                    <p>分析图片、生成图像描述。</p>
+                    <div class="code-block">
+                        <code>clawhub install image</code>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 管理 Skill -->
+            <div class="section">
+                <h2>🔧 管理 Skill</h2>
+                
+                <h3>查看已安装的 Skill</h3>
+                <div class="code-block">
+                    <code>clawhub list</code>
+                </div>
+
+                <h3>更新 Skill</h3>
+                <div class="code-block">
+                    <code>clawhub update web_search</code>
+                </div>
+                <p>更新所有 Skill：</p>
+                <div class="code-block">
+                    <code>clawhub update --all</code>
+                </div>
+
+                <h3>卸载 Skill</h3>
+                <div class="code-block">
+                    <code>clawhub uninstall web_search</code>
+                </div>
+
+                <h3>查看 Skill 信息</h3>
+                <div class="code-block">
+                    <code>clawhub info web_search</code>
+                </div>
+            </div>
+
+            <!-- 使用技巧 -->
+            <div class="section">
+                <h2>💡 使用技巧</h2>
+                
+                <h3>1. 让 AI 知道你有什么 Skill</h3>
+                <p>安装新 Skill 后，可以告诉 AI：</p>
+                <div class="code-block">
+                    <code>我刚安装了 web_search skill，现在你可以帮我搜索网络信息了</code>
+                </div>
+
+                <h3>2. 组合使用多个 Skill</h3>
+                <p>多个 Skill 可以组合完成复杂任务：</p>
+                <div class="code-block">
+                    <code>搜索今天的科技新闻，然后总结成要点，保存到飞书文档</code>
+                </div>
+                <p>这个指令会用到：web_search + summarize + feishu_doc</p>
+
+                <h3>3. 查看 Skill 文档</h3>
+                <p>每个 Skill 都有详细的使用说明：</p>
+                <div class="code-block">
+                    <code>~/.openclaw/workspace/skills/web_search/SKILL.md</code>
+                </div>
+
+                <h3>4. 故障排查</h3>
+                <p>如果 Skill 不工作：</p>
+                <ul>
+                    <li>检查是否正确安装：<code>clawhub list</code></li>
+                    <li>查看日志：<code>openclaw logs</code></li>
+                    <li>重新安装：<code>clawhub uninstall xxx && clawhub install xxx</code></li>
+                </ul>
+            </div>
+
+            <!-- 下一步 -->
+            <div class="section">
+                <h2>📚 继续学习</h2>
+                <ul>
+                    <li><a href="examples.html">查看实用案例</a> - 学习如何用 Skill 构建自动化工作流</li>
+                    <li><a href="skill-dev.html">开发自己的 Skill</a> - 创建专属功能</li>
+                    <li><a href="https://clawhub.com" target="_blank">探索更多 Skill</a> - 发现社区贡献的 Skill</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>OpenClaw 完全入门指南 | 与 OpenClaw 官方无关的爱好者项目</p>
+            <p>最后更新：2026年3月12日</p>
+        </div>
+    </footer>
+</body>
+</html>

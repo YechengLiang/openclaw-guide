@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>常见问题 - OpenClaw完全入门指南</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 0;
+        }
+        
+        header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .back-link {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+        }
+        
+        .back-link:hover {
+            opacity: 1;
+        }
+        
+        /* Search Box */
+        .search-box {
+            background: white;
+            padding: 30px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 1.1em;
+            border: 2px solid #e0e0e0;
+            border-radius: 50px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        
+        .search-input:focus {
+            border-color: #667eea;
+        }
+        
+        /* Main Content */
+        main {
+            background: white;
+            padding: 40px 0;
+        }
+        
+        .section {
+            margin-bottom: 50px;
+        }
+        
+        h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+        
+        h3 {
+            color: #764ba2;
+            font-size: 1.3em;
+            margin: 30px 0 15px 0;
+        }
+        
+        /* FAQ Item */
+        .faq-item {
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .faq-question:hover {
+            background: #e9ecef;
+        }
+        
+        .faq-question::after {
+            content: "▼";
+            font-size: 0.8em;
+            color: #667eea;
+            transition: transform 0.3s;
+        }
+        
+        .faq-item.active .faq-question::after {
+            transform: rotate(180deg);
+        }
+        
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s, padding 0.3s;
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 0 20px 20px 20px;
+            max-height: 1000px;
+        }
+        
+        /* Code Block */
+        .code-block {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 5px;
+            padding: 15px 20px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+        
+        .code-block code {
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 0.9em;
+            color: #333;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        
+        /* Info Box */
+        .info {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .info strong {
+            color: #0c5460;
+        }
+        
+        /* Warning Box */
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .warning strong {
+            color: #856404;
+        }
+        
+        /* Tags */
+        .tags {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+        
+        .tag {
+            background: #e9ecef;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .tag:hover,
+        .tag.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="../index.html" class="back-link">← 返回首页</a>
+            <h1>常见问题</h1>
+            <p>安装和使用中可能遇到的问题及解决方案</p>
+        </div>
+    </header>
+
+    <div class="search-box">
+        <div class="container">
+            <input type="text" class="search-input" placeholder="搜索问题..." id="searchInput">
+        </div>
+    </div>
+
+    <main>
+        <div class="container">
+            <!-- 标签筛选 -->
+            <div class="tags">
+                <span class="tag active" data-category="all">全部</span>
+                <span class="tag" data-category="install">安装问题</span>
+                <span class="tag" data-category="config">配置问题</span>
+                <span class="tag" data-category="skill">Skill 问题</span>
+                <span class="tag" data-category="platform">平台接入</span>
+            </div>
+
+            <!-- 安装问题 -->
+            <div class="section" data-category="install">
+                <h2>📦 安装问题</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">安装时提示 "npm ERR! code EACCES" 权限错误</div>
+                    <div class="faq-answer">
+                        <p>这是 npm 权限问题，有几种解决方法：</p>
+                        <p><strong>方法1：使用 sudo（不推荐长期使用）</strong></p>
+                        <div class="code-block">
+                            <code>sudo npm install -g openclaw</code>
+                        </div>
+                        <p><strong>方法2：修改 npm 默认目录（推荐）</strong></p>
+                        <div class="code-block">
+                            <code>mkdir ~/.npm-global
+npm config set prefix '~/.npm-global'
+echo 'export PATH=~/.npm-global/bin:$PATH' >> ~/.bashrc
+source ~/.bashrc
+npm install -g openclaw</code>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Node.js 版本过低怎么办？</div>
+                    <div class="faq-answer">
+                        <p>OpenClaw 需要 Node.js 22+。升级方法：</p>
+                        <p><strong>使用 nvm（推荐）：</strong></p>
+                        <div class="code-block">
+                            <code>nvm install 22
+nvm use 22
+node --version  # 确认版本</code>
+                        </div>
+                        <p><strong>或使用 NodeSource：</strong></p>
+                        <div class="code-block">
+                            <code>curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+sudo apt install -y nodejs</code>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">WSL2 安装失败，提示 "Virtualization is not enabled"</div>
+                    <div class="faq-answer">
+                        <p>需要在 BIOS 中启用虚拟化功能：</p>
+                        <ol>
+                            <li>重启电脑，进入 BIOS 设置（通常是按 F2、F10 或 Del 键）</li>
+                            <li>找到 "Virtualization Technology" 或 "Intel VT-x/AMD-V" 选项</li>
+                            <li>将其启用</li>
+                            <li>保存并退出</li>
+                        </ol>
+                        <p>如果 BIOS 中没有相关选项，可能是 CPU 不支持虚拟化。</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Windows 上安装后命令找不到</div>
+                    <div class="faq-answer">
+                        <p>检查环境变量是否配置正确：</p>
+                        <ol>
+                            <li>确认 npm 全局安装路径在 PATH 中</li>
+                            <li>重新打开终端（使环境变量生效）</li>
+                            <li>或使用完整路径运行：<code>~/.npm-global/bin/openclaw</code></li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 配置问题 -->
+            <div class="section" data-category="config">
+                <h2>⚙️ 配置问题</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">如何修改配置文件？</div>
+                    <div class="faq-answer">
+                        <p>配置文件位于：</p>
+                        <div class="code-block">
+                            <code>~/.openclaw/config.json</code>
+                        </div>
+                        <p>使用任意文本编辑器修改，保存后重启 OpenClaw：</p>
+                        <div class="code-block">
+                            <code>openclaw restart</code>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">如何配置 AI 模型（API Key）？</div>
+                    <div class="faq-answer">
+                        <p>编辑配置文件，添加模型配置：</p>
+                        <div class="code-block">
+                            <code>{
+  "models": {
+    "default": "deepseek",
+    "providers": {
+      "deepseek": {
+        "apiKey": "your-api-key-here",
+        "model": "deepseek-chat"
+      }
+    }
+  }
+}</code>
+                        </div>
+                        <p>支持的模型：DeepSeek、OpenAI、Moonshot 等。</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">启动后无法访问网页版</div>
+                    <div class="faq-answer">
+                        <p>检查以下几点：</p>
+                        <ol>
+                            <li>确认 OpenClaw 已正常启动：<code>openclaw status</code></li>
+                            <li>检查端口是否被占用（默认 3000）</li>
+                            <li>检查防火墙设置</li>
+                            <li>查看日志排查错误：<code>openclaw logs</code></li>
+                        </ol>
+                        <p>如需局域网访问，修改 host 为 0.0.0.0：</p>
+                        <div class="code-block">
+                            <code>{
+  "providers": {
+    "webchat": {
+      "enabled": true,
+      "host": "0.0.0.0",
+      "port": 3000
+    }
+  }
+}</code>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">如何备份和恢复配置？</div>
+                    <div class="faq-answer">
+                        <p><strong>备份：</strong></p>
+                        <div class="code-block">
+                            <code>cp -r ~/.openclaw ~/openclaw-backup</code>
+                        </div>
+                        <p><strong>恢复：</strong></p>
+                        <div class="code-block">
+                            <code>rm -rf ~/.openclaw
+cp -r ~/openclaw-backup ~/.openclaw</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skill 问题 -->
+            <div class="section" data-category="skill">
+                <h2>🧩 Skill 问题</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">安装 Skill 失败怎么办？</div>
+                    <div class="faq-answer">
+                        <p>排查步骤：</p>
+                        <ol>
+                            <li>检查网络连接</li>
+                            <li>确认 Skill 名称正确：<code>clawhub search xxx</code></li>
+                            <li>查看详细错误信息</li>
+                            <li>尝试手动安装：从 GitHub 下载到 skills 目录</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Skill 安装后无法使用</div>
+                    <div class="faq-answer">
+                        <p>可能的原因：</p>
+                        <ol>
+                            <li><strong>未正确加载</strong> - 重启 OpenClaw：<code>openclaw restart</code></li>
+                            <li><strong>缺少依赖</strong> - 查看 Skill 文档，安装所需依赖</li>
+                            <li><strong>配置错误</strong> - 检查 Skill 的配置项</li>
+                            <li><strong>版本不兼容</strong> - 更新 OpenClaw 或 Skill</li>
+                        </ol>
+                        <p>查看日志获取详细错误：<code>openclaw logs</code></p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">如何更新 Skill？</div>
+                    <div class="faq-answer">
+                        <div class="code-block">
+                            <code># 更新指定 Skill
+clawhub update skill-name
+
+# 更新所有 Skill
+clawhub update --all</code>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Skill 在哪里存放？</div>
+                    <div class="faq-answer">
+                        <p>Skill 默认存放在：</p>
+                        <div class="code-block">
+                            <code>~/.openclaw/workspace/skills/</code>
+                        </div>
+                        <p>每个 Skill 是一个独立的文件夹，包含 SKILL.md 和相关文件。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 平台接入 -->
+            <div class="section" data-category="platform">
+                <h2>💬 平台接入问题</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">微信接入后收不到消息</div>
+                    <div class="faq-answer">
+                        <p>排查步骤：</p>
+                        <ol>
+                            <li>确认 Token/AppID 配置正确</li>
+                            <li>检查网络连接（能否访问微信服务器）</li>
+                            <li>查看日志是否有错误信息</li>
+                            <li>确认微信端没有封号限制</li>
+                        </ol>
+                        <div class="warning">
+                            <strong>⚠️ 注意：</strong>微信个人号接入存在封号风险，建议使用企业微信或网页版测试。
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Telegram Bot 不响应消息</div>
+                    <div class="faq-answer">
+                        <p>检查清单：</p>
+                        <ol>
+                            <li>确认已向 @BotFather 获取正确的 Token</li>
+                            <li>检查 Token 是否泄露被重置</li>
+                            <li>确认 Bot 已添加到群组（如使用群功能）</li>
+                            <li>检查 Group Privacy 设置（在 @BotFather 中关闭）</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">飞书 webhook 发送失败</div>
+                    <div class="faq-answer">
+                        <p>常见原因：</p>
+                        <ol>
+                            <li>Webhook 地址过期 - 重新创建机器人获取新地址</li>
+                            <li>IP 白名单限制 - 在飞书后台添加服务器 IP</li>
+                            <li>消息格式错误 - 检查 JSON 格式是否正确</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Discord Bot 无法发送消息</div>
+                    <div class="faq-answer">
+                        <p>检查：</p>
+                        <ol>
+                            <li>Bot Token 是否正确</li>
+                            <li>Bot 是否有发送消息的权限</li>
+                            <li>Intents 是否已启用（Privileged Gateway Intents）</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 其他问题 -->
+            <div class="section" data-category="other">
+                <h2>🤔 其他问题</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">如何查看日志？</div>
+                    <div class="faq-answer">
+                        <div class="code-block">
+                            <code># 查看实时日志
+openclaw logs
+
+# 查看最近 100 行
+openclaw logs -n 100
+
+# 导出日志到文件
+openclaw logs > openclaw.log</code>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">AI 回复很慢怎么办？</div>
+                    <div class="faq-answer">
+                        <p>优化建议：</p>
+                        <ol>
+                            <li>检查网络连接（特别是访问国外 API）</li>
+                            <li>切换更快的 AI 模型</li>
+                            <li>关闭不必要的 Skill</li>
+                            <li>升级服务器配置</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">如何完全卸载 OpenClaw？</div>
+                    <div class="faq-answer">
+                        <div class="code-block">
+                            <code># 停止服务
+openclaw stop
+
+# 卸载
+npm uninstall -g openclaw
+
+# 删除配置（可选）
+rm -rf ~/.openclaw</code>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">遇到问题如何求助？</div>
+                    <div class="faq-answer">
+                        <p>获取帮助的渠道：</p>
+                        <ol>
+                            <li><strong>官方文档</strong> - <a href="https://docs.openclaw.ai" target="_blank">docs.openclaw.ai</a></li>
+                            <li><strong>GitHub Issues</strong> - 提交问题报告</li>
+                            <li><strong>Discord 社区</strong> - 与其他用户交流</li>
+                            <li><strong>查看日志</strong> - 自己排查问题</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>OpenClaw 完全入门指南 | 与 OpenClaw 官方无关的爱好者项目</p>
+            <p>最后更新：2026年3月12日</p>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ 展开/收起
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                const isActive = item.classList.contains('active');
+                
+                // 关闭其他项
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                
+                // 切换当前项
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // 标签筛选
+        document.querySelectorAll('.tag').forEach(tag => {
+            tag.addEventListener('click', () => {
+                const category = tag.dataset.category;
+                
+                // 更新标签状态
+                document.querySelectorAll('.tag').forEach(t => t.classList.remove('active'));
+                tag.classList.add('active');
+                
+                // 显示/隐藏内容
+                if (category === 'all') {
+                    document.querySelectorAll('.section').forEach(s => s.style.display = 'block');
+                } else {
+                    document.querySelectorAll('.section').forEach(s => {
+                        if (s.dataset.category === category) {
+                            s.style.display = 'block';
+                        } else {
+                            s.style.display = 'none';
+                        }
+                    });
+                }
+            });
+        });
+
+        // 搜索功能
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const keyword = e.target.value.toLowerCase();
+            
+            document.querySelectorAll('.faq-item').forEach(item => {
+                const text = item.textContent.toLowerCase();
+                if (text.includes(keyword)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
